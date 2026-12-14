@@ -1,0 +1,16 @@
+# Referência. O deploy real é aplicado pelo worker (nome app-nodejs-<demand_id>, imagem com tag = commit_sha).
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: poc-nodejs-service}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: poc-nodejs-service}}
+  template:
+    metadata: {labels: {app: poc-nodejs-service}}
+    spec:
+      containers:
+        - name: app
+          image: ghcr.io/OWNER/poc-nodejs-service:latest
+          imagePullPolicy: IfNotPresent
+          ports: [{containerPort: 3000}]
+          readinessProbe: {httpGet: {path: /health, port: 3000}}
