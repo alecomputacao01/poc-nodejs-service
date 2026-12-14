@@ -5,6 +5,10 @@ export function handler(req, res) {
     res.writeHead(200, { 'content-type': 'application/json' });
     return res.end(JSON.stringify({ status: 'UP' }));
   }
+  if (req.url === '/hello') {
+    res.writeHead(200, { 'content-type': 'application/json' });
+    return res.end(JSON.stringify({ message: 'hello from agent:multica' }));
+  }
   res.writeHead(404).end();
 }
 
